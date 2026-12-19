@@ -1,0 +1,22 @@
+services:
+  shopsense-db:
+    image: postgres:16-alpine
+    container_name: shopsense-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shopsense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopsense_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-shopsense}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - shopsense_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shopsense} -d ${POSTGRES_DB:-shopsense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shopsense_pgdata:
+    name: shopsense_pgdata

@@ -1,0 +1,10 @@
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.17.1
+matplotlib==3.11.2
+jupyter==1.1.1
+
+# Note: TensorFlow 2.16.2 is the last release with Intel macOS wheels and
+# requires numpy<2.0.0 (which conflicts with pandas 3.1.2). TensorFlow
+# training/inference will run inside a Linux Docker container (TF 2.17+).

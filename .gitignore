@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+
+# Data & Saved Models (never commit raw/processed data or model artifacts)
+data/
+*.csv
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.json.gz
+*.gz
+*.zip
+ml/saved_models/
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.pth
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
